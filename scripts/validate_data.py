@@ -13,7 +13,7 @@ Checks (spec §8, run at the end of every milestone):
     matches, and the stereo checks of compound_sources.csv still pass
   - categories and related ids exist; the 身近なもの groups use existing categories
   - the lesson plans (data/plans/) use known catalog parts and existing
-    molecules / comparisons / questions; questions have 4 choices and an answer
+    molecules / comparisons / questions; questions have 4 (or 2) choices and an answer
   - practice.json lists existing molecules with at most 6 carbons
 Exit code 0 = OK, 1 = errors found.
 """
@@ -186,7 +186,7 @@ def main() -> int:
         if i not in idset:
             errors.append(f"hidden_compounds.json: unknown compound '{i}'")
 
-    # questions.json: 4 choices, answer 0-3, unique ids
+    # questions.json: 4 choices (2 for an A/B colour-card question), a valid answer, unique ids
     qdoc = json.loads((DATA / "questions.json").read_text(encoding="utf-8"))["questions"]
     qids = [q.get("id") for q in qdoc]
     for i in sorted({i for i in qids if qids.count(i) > 1}):
@@ -196,10 +196,10 @@ def main() -> int:
         if not q.get("q"):
             errors.append(f"{where}: no question text")
         ch = q.get("choices") or []
-        if len(ch) != 4 or not all(isinstance(c, str) and c for c in ch) or len(set(ch)) != 4:
-            errors.append(f"{where}: needs 4 different choices")
-        if q.get("answer") not in (0, 1, 2, 3):
-            errors.append(f"{where}: answer must be 0-3 (A-D)")
+        if len(ch) not in (2, 4) or not all(isinstance(c, str) and c for c in ch) or len(set(ch)) != len(ch):
+            errors.append(f"{where}: needs 4 (or 2) different choices")
+        if q.get("answer") not in range(len(ch) or 4):
+            errors.append(f"{where}: answer must be one of the choices (0 = A)")
         if not isinstance(q.get("reviewed"), bool):
             errors.append(f"{where}: reviewed must be true or false")
     qset = set(qids)
@@ -314,10 +314,15 @@ def main() -> int:
                     errors.append(f"{where}: unknown part '{pidn}'")
                 elif kind in arg_check and not arg_check[kind](arg):
                     errors.append(f"{where}: part '{pidn}' refers to something that does not exist")
-            for key in ("colorcards", "end3"):
+            for key in ("review", "colorcards", "end3", "practice"):
                 for qid in l.get(key, []):
                     if qid not in qset:
                         errors.append(f"{where}: {key} question '{qid}' is not in questions.json")
+            # きょうのノート: every sentence has at least one blank in 【】
+            for k, n in enumerate(l.get("notes", [])):
+                t = n.get("text", "") if isinstance(n, dict) else ""
+                if not re.search(r"【[^【】]+】", t) or t.count("【") != t.count("】"):
+                    errors.append(f"{where}: notes[{k}] needs blanks written as 【answer】")
 
     # series.json (B-3): members exist, every value has a source
     series_path = DATA / "series.json"

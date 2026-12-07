@@ -225,6 +225,7 @@ html.ls-asking .nav, html.ls-asking .present-bar { display: none; }
 .ls-ask-o i small { display: block; font-size: .5em; }
 .ls-ask-o div.ng { opacity: .18; }
 .ls-ask-o div.ok { outline: 6px solid var(--text); outline-offset: 3px; }
+.ls-ask-o.two div { min-height: 140px; }
 .ls-ask-ex { margin-top: 20px; font-size: clamp(15px, 1.8vw, 22px); line-height: 1.6; background: var(--surface); border-radius: 16px; padding: 14px 18px; }
 .ls-ask-qr { display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; }
 .ls-ask-qr .ls-pqr-box { width: 210px; }
@@ -259,6 +260,20 @@ html.ls-asking .nav, html.ls-asking .present-bar { display: none; }
 .ls-res li b { flex: none; width: 22px; text-align: center; }
 .ls-res li b.ok { color: var(--accent); }
 .ls-res li b.ng { color: var(--danger); }
+.ls-ok.ls-pr { background: var(--surface-2); color: var(--muted); }
+/* きょうのノート (ln-) */
+.ln-bar { display: flex; align-items: center; gap: 8px; margin: 0 0 10px; position: sticky; top: 0; z-index: 2; background: var(--bg); padding: 6px 0; }
+.ln-bar .btn { min-height: 40px; padding: 6px 12px; font-size: 13.5px; }
+.ln-cnt { flex: 1; font-size: 13px; font-weight: 700; color: var(--muted); padding-left: 4px; }
+.ln-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; counter-reset: ln; }
+.ln-list li { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-card); padding: 12px 14px; counter-increment: ln; }
+.ln-list li::before { content: counter(ln); font-size: 12px; font-weight: 800; color: var(--accent-ink); margin-right: 8px; }
+.ln-sl { font-size: 11.5px; color: var(--muted); }
+.ln-list p { margin: 6px 0 0; font-size: 16px; line-height: 2.1; }
+.ln-b { display: inline-block; vertical-align: baseline; min-width: calc(var(--n, 3) * 1em + 14px); min-height: 34px; margin: 0 3px; padding: 0 7px; border: 0; border-bottom: 2px solid var(--accent); border-radius: 8px 8px 2px 2px; background: var(--surface-2); color: transparent; font: inherit; font-weight: 700; line-height: 34px; }
+.ln-b span { visibility: hidden; }
+.ln-b.on { background: var(--accent-weak); color: var(--accent-ink); }
+.ln-b.on span { visibility: visible; }
 
 /* ---------------------------------------------------------------- たしかめる・用語集 (ck- gl-) */
 .ck-meter { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
@@ -309,6 +324,7 @@ html.cc-lock, html.cc-lock body { overflow: hidden; }
 .cc-grid button { border-radius: 24px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; font-size: 64px; font-weight: 800; line-height: 1; }
 .cc-grid button small { font-size: 26px; }
 .cc-grid button:active { transform: scale(.97); }
+.cc-grid.cc-two { grid-template-columns: 1fr; grid-template-rows: 1fr 1fr; }
 .cc-up { position: fixed; inset: 0; z-index: 60; width: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; border-radius: 0; }
 .cc-l { font-size: min(62vw, 46vh); font-weight: 800; line-height: 1; }
 .cc-s { font-size: min(20vw, 14vh); line-height: 1; }

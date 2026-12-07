@@ -1,6 +1,6 @@
 // 総まとめクイズ #/lab/review (lesson 15): 10 questions drawn at random from
-// the question bank of all lessons (the colour cards and おわりの3問),
-// 4 choices, and at the end a link back to the lesson of each missed one.
+// the question bank of all lessons (colour cards, おわりの3問, 練習問題)
+// with 4 choices, and at the end a link back to the lesson of each missed one.
 // The best score is kept on this device only.
 import { esc, prefs } from '../core/dom.js';
 import { questions } from '../core/data.js';
@@ -11,7 +11,8 @@ const COUNT = 10;
 const DRAFT = '<span class="draft" title="教員による確認前の下書きです">下書き</span>';
 
 export async function render({ content }) {
-  const all = [...(await questions()).values()];
+  // the A/B questions of 前回の復習 are too easy to count here
+  const all = [...(await questions()).values()].filter((q) => q.choices.length === 4);
   await glossary().catch(() => null);
   let list = [];
   let i = 0;
