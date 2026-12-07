@@ -5,10 +5,10 @@
 import { esc } from '../core/dom.js';
 import { icon } from '../core/icons.js';
 import { goBack } from '../core/router.js';
-import { categories, compounds, lifeGroups } from '../core/data.js';
+import { categories, shownCompounds, lifeGroups } from '../core/data.js';
 
 export async function renderLife({ el }) {
-  const [groups, cats, list] = await Promise.all([lifeGroups(), categories(), compounds()]);
+  const [groups, cats, list] = await Promise.all([lifeGroups(), categories(), shownCompounds()]);
   const inLife = new Set(groups.flatMap((g) => g.cats));
   const count = (g) => list.filter((c) => c.categories.some((k) => g.cats.includes(k))).length;
   el.innerHTML = `

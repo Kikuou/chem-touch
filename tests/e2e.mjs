@@ -298,7 +298,7 @@ step('molecule page: 乳酸（にゅうさん）, ひとことで言うと first
 // ---- つくる (reworked): top page, 書き方くらべ, なぞって描く, 書きかえ練習
 await m2.evaluate(() => Object.keys(localStorage).filter((k) => /^chemtouch:(sketch|practice|notation)/.test(k)).forEach((k) => localStorage.removeItem(k)));
 await m2.goto(BASE + '#/build');
-assert.equal(await m2.locator('.bt-card').count(), 3);
+assert.equal(await m2.locator('.bt-card').count(), 2, '書き方くらべ and なぞって描く (書きかえ練習 only with くわしい表示)');
 await m2.click('.bt-card.hero');
 await m2.waitForURL(/#\/build\/notation/);
 await m2.waitForSelector('.nt-big svg');
@@ -408,21 +408,21 @@ await m2.click('.sks-bar [data-act="more"]');
 await m2.waitForSelector('.sheet-backdrop');
 let more = await m2.textContent('.sheet-backdrop');
 assert.match(more, /ベンゼン環/);
-assert.match(more, /炭素鎖から始める/);
-assert.doesNotMatch(more, /SMILES|上級エディタ|前の描き方/);
+assert.doesNotMatch(more, /SMILES|上級エディタ|前の描き方|炭素鎖から始める/);
 await m2.click('.sheet-backdrop [data-m="close"]');
 await m2.evaluate(() => localStorage.setItem('chemtouch:detail', '1'));
 await m2.click('.sks-bar [data-act="more"]');
 more = await m2.textContent('.sheet-backdrop');
 assert.match(more, /SMILES で入力/);
 assert.match(more, /上級エディタ/);
+assert.match(more, /炭素鎖から始める/);
 await m2.evaluate(() => localStorage.removeItem('chemtouch:detail'));
 await m2.goBack();
 await m2.waitForFunction(() => !/#\/build\/draw/.test(location.hash));
 assert.equal(await m2.locator('.sheet-backdrop').count(), 0, 'the ほか sheet closes on back');
 await m2.goto(BASE + '#/build/draw2');
 await m2.waitForSelector('.sks-bar [data-part="OH"]');
-step('ほか: SMILES / 上級エディタ only with くわしい表示, closes on back; the old #/build/draw2 opens the same screen');
+step('ほか: SMILES / 上級エディタ / 炭素鎖から始める only with くわしい表示, closes on back; the old #/build/draw2 opens the same screen');
 
 // 書きかえ練習 えらぶ: answer the right option for every question
 await m2.goto(BASE + '#/build/practice?mode=choose&focus=ethanol');
@@ -472,7 +472,7 @@ step('書きかえ練習 描く: methanol drawn on the full-screen drawing is ac
 // colour card, おわりの3問 with できた印, いっせい問題 for the projector, 身近なもの
 await m2.goto(BASE + '#/lesson/7');
 await m2.waitForSelector('.ls-flow');
-assert.equal(await m2.locator('.ls-flow > a').count(), 5);
+assert.equal(await m2.locator('.ls-flow > a').count(), 4);
 assert.match(await m2.getAttribute('.ls-flow > a >> nth=0', 'href'), /#\/build\/notation\?id=acetic-acid/);
 assert.equal(await m2.locator('[href$="/lesson/7/ask"]').count(), 0, 'no teacher button for students');
 await m2.click('.ls-flow > a >> nth=3');
@@ -484,7 +484,7 @@ await m2.goto(BASE + '#/lesson/3?today=1');
 await m2.waitForSelector('.ls-flow');
 assert.equal(await m2.evaluate(() => localStorage.getItem('chemtouch:lesson:today')), '3');
 assert.doesNotMatch(m2.url(), /today=1/);
-step('lesson page: 第7回 has 5 parts in order (書き方くらべ … くらべる opens oleic/elaidic); every part of 第1回 opens a screen; ?today=1 sets today');
+step('lesson page: 第7回 has 4 parts in order (書き方くらべ … くらべる opens oleic/elaidic); every part of 第1回 opens a screen; ?today=1 sets today');
 
 await m2.goto(BASE + '#/card');
 await m2.waitForSelector('.cc-grid');
@@ -570,6 +570,23 @@ assert.equal((await m2.textContent('.subbar h1')).trim(), '食品');
 assert.equal(await m2.locator('.chips-row .chip').count(), 7);
 assert.equal((await m2.textContent('.results .subhead')).trim(), '糖質');
 step('身近なもの: 4 groups (くらし 準備中); 食品 lists its categories, 糖質 first');
+
+// compounds kept for the naming practice (data/hidden_compounds.json) are
+// found only with くわしい表示; their pages still open
+await m2.goto(BASE + '#/library?q=' + encodeURIComponent('ヘキシン'));
+await m2.waitForSelector('.results .empty');
+await m2.evaluate(() => localStorage.setItem('chemtouch:detail', '1'));
+await m2.goto(BASE + '#/');
+await m2.goto(BASE + '#/library?q=' + encodeURIComponent('ヘキシン'));
+await m2.waitForSelector('.results .item');
+await m2.evaluate(() => localStorage.removeItem('chemtouch:detail'));
+await m2.goto(BASE + '#/compound/3-hexyne');
+await m2.waitForSelector('.mol-title h2');
+assert.match(await m2.textContent('.mol-title h2'), /3-ヘキシン/);
+await m2.goto(BASE + '#/build');
+await m2.waitForSelector('.build-top');
+assert.equal(await m2.locator('.build-top a[href="#/build/practice"]').count(), 0, '書きかえ練習 only with くわしい表示');
+step('くわしい表示: naming-practice compounds and 書きかえ練習 are hidden without it; their pages still open');
 
 // ---- hands-on materials (docs/plan.md 提案9・10)
 // 温度と三態: the temperatures come from PubChem (data/states.json); this
