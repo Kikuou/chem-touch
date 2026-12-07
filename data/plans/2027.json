@@ -741,12 +741,77 @@
    ],
    "colorcards": [
     "q8-1",
-    "q8-2"
+    "q8-2",
+    "q8-3"
    ],
    "end3": [
     "q8-a",
     "q8-b",
     "q8-c"
+   ],
+   "review": [
+    "q8-r1",
+    "q8-r2",
+    "q8-r3"
+   ],
+   "notes": [
+    {
+     "slide": "5",
+     "text": "炭素原子 ¹²C の質量を 12 として、原子の質量をくらべた値を【原子量】という。",
+     "reviewed": false
+    },
+    {
+     "slide": "6",
+     "text": "分子式に含まれる原子の原子量の合計を【分子量】という。",
+     "reviewed": false
+    },
+    {
+     "slide": "6",
+     "text": "水 H₂O の分子量は【18】、二酸化炭素 CO₂ の分子量は【44】である。",
+     "reviewed": false
+    },
+    {
+     "slide": "6",
+     "text": "NaCl のようなイオンでできた物質では、組成式の原子量の合計を【式量】という。",
+     "reviewed": false
+    },
+    {
+     "slide": "7",
+     "text": "6.0×10²³ 個の粒子の集まりを【1 mol】という。",
+     "reviewed": false
+    },
+    {
+     "slide": "7",
+     "text": "6.0×10²³ /mol を【アボガドロ定数】という。",
+     "reviewed": false
+    },
+    {
+     "slide": "8",
+     "text": "1 mol あたりの質量を【モル質量】といい、単位は【g/mol】である。",
+     "reviewed": false
+    },
+    {
+     "slide": "10",
+     "text": "物質量（mol）＝ 質量（g）÷【モル質量】（g/mol）",
+     "reviewed": false
+    },
+    {
+     "slide": "11",
+     "text": "水 180 g は【10】mol である。",
+     "reviewed": false
+    }
+   ],
+   "practice": [
+    "p8-1",
+    "p8-2",
+    "p8-3",
+    "p8-4",
+    "p8-5",
+    "p8-6",
+    "p8-7",
+    "p8-8",
+    "p8-9",
+    "p8-10"
    ]
   },
   {
