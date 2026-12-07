@@ -1892,6 +1892,146 @@
    "reviewed": false
   },
   {
+   "id": "p9-1",
+   "lesson": 9,
+   "q": "1.0 mol/L の塩化カリウム KCl 水溶液を 1.0 L つくるのに必要な KCl は？（K 39.1、Cl 35.5）",
+   "choices": [
+    "39.1 g",
+    "72.3 g",
+    "73.9 g",
+    "74.6 g"
+   ],
+   "answer": 3,
+   "explain": "KCl の式量は 39.1 ＋ 35.5 ＝ 74.6。1.0 mol は 74.6 g です。水に溶かして全体を 1.0 L にします。",
+   "reviewed": false
+  },
+  {
+   "id": "p9-10",
+   "lesson": 9,
+   "q": "1.0 mol/L の溶液のつくり方として正しいものは？",
+   "choices": [
+    "溶質 1.0 mol を水 1 L に溶かす",
+    "溶質 1.0 mol を水に溶かし、全体を 1 L にする",
+    "溶質 1.0 g を水 1 L に溶かす",
+    "溶質 1.0 g を水に溶かし、全体を 1 L にする"
+   ],
+   "answer": 1,
+   "explain": "モル濃度は「溶液」1 L あたりの mol。水 1 L に溶かすと全体が 1 L より多くなります。",
+   "reviewed": false
+  },
+  {
+   "id": "p9-2",
+   "lesson": 9,
+   "q": "0.50 mol/L の塩化ナトリウム水溶液を 1.0 L つくるのに必要な NaCl は？（NaCl の式量 58.5）",
+   "choices": [
+    "5.9 g",
+    "29.3 g",
+    "58.5 g",
+    "117 g"
+   ],
+   "answer": 1,
+   "explain": "0.50 mol × 58.5 g/mol ＝ 29.25 g（約 29.3 g）です。",
+   "reviewed": false
+  },
+  {
+   "id": "p9-3",
+   "lesson": 9,
+   "q": "砂糖 25 g を水 75 g に溶かした砂糖水の質量パーセント濃度は？",
+   "choices": [
+    "25 %",
+    "33 %",
+    "75 %",
+    "20 %"
+   ],
+   "answer": 0,
+   "explain": "25 g ÷（25 ＋ 75）g × 100 ＝ 25 % です。分母は溶液全体です。",
+   "reviewed": false
+  },
+  {
+   "id": "p9-4",
+   "lesson": 9,
+   "q": "5 % のブドウ糖液 200 g に含まれるブドウ糖は？",
+   "choices": [
+    "5 g",
+    "10 g",
+    "40 g",
+    "100 g"
+   ],
+   "answer": 1,
+   "explain": "200 g × 5 ÷ 100 ＝ 10 g です。",
+   "reviewed": false
+  },
+  {
+   "id": "p9-5",
+   "lesson": 9,
+   "q": "生理食塩水（100 mL に食塩 0.9 g）500 mL に含まれる食塩は？",
+   "choices": [
+    "0.9 g",
+    "1.8 g",
+    "4.5 g",
+    "9 g"
+   ],
+   "answer": 2,
+   "explain": "0.9 g × 5 ＝ 4.5 g です。",
+   "reviewed": false
+  },
+  {
+   "id": "p9-6",
+   "lesson": 9,
+   "q": "NaCl 0.20 mol を溶かして全体を 500 mL にした溶液のモル濃度は？",
+   "choices": [
+    "0.10 mol/L",
+    "0.20 mol/L",
+    "0.40 mol/L",
+    "1.0 mol/L"
+   ],
+   "answer": 2,
+   "explain": "0.20 mol ÷ 0.50 L ＝ 0.40 mol/L です。",
+   "reviewed": false
+  },
+  {
+   "id": "p9-7",
+   "lesson": 9,
+   "q": "2.0 mol/L の溶液 100 mL に含まれる溶質は何 mol？",
+   "choices": [
+    "0.020 mol",
+    "0.20 mol",
+    "2.0 mol",
+    "20 mol"
+   ],
+   "answer": 1,
+   "explain": "2.0 mol/L × 0.100 L ＝ 0.20 mol です。",
+   "reviewed": false
+  },
+  {
+   "id": "p9-8",
+   "lesson": 9,
+   "q": "1.0 mol/L の溶液 50 mL に水を加えて全体を 500 mL にした。モル濃度は？",
+   "choices": [
+    "0.010 mol/L",
+    "0.10 mol/L",
+    "0.50 mol/L",
+    "1.0 mol/L"
+   ],
+   "answer": 1,
+   "explain": "溶質は 1.0 × 0.050 ＝ 0.050 mol。0.050 mol ÷ 0.50 L ＝ 0.10 mol/L です。",
+   "reviewed": false
+  },
+  {
+   "id": "p9-9",
+   "lesson": 9,
+   "q": "砂糖水で、溶媒はどれ？",
+   "choices": [
+    "砂糖",
+    "水",
+    "砂糖水",
+    "空気"
+   ],
+   "answer": 1,
+   "explain": "溶かしている液体の水が溶媒、溶けている砂糖が溶質です。",
+   "reviewed": false
+  },
+  {
    "id": "q9-1",
    "lesson": 9,
    "q": "水 90 g に食塩 10 g をとかした食塩水の質量パーセント濃度は？",
@@ -1918,6 +2058,20 @@
    "answer": 0,
    "explain": "モル濃度 = とけている物質の量（mol）÷ 溶液の体積（L）です。",
    "reviewed": false
+  },
+  {
+   "lesson": 9,
+   "reviewed": false,
+   "id": "q9-3",
+   "q": "20 % の食塩水 50 g に水 50 g を加えると、濃度は何 %？",
+   "choices": [
+    "5 %",
+    "10 %",
+    "20 %",
+    "40 %"
+   ],
+   "answer": 1,
+   "explain": "食塩は 50 g × 0.20 ＝ 10 g のまま。溶液が 100 g になるので 10 % です。"
   },
   {
    "id": "q9-a",
@@ -1959,6 +2113,42 @@
    ],
    "answer": 3,
    "explain": "食塩の量は同じで全体が2倍なので、濃度は半分になります。",
+   "reviewed": false
+  },
+  {
+   "id": "q9-r1",
+   "lesson": 9,
+   "q": "水 H₂O の分子量は？（H 1.0、O 16）",
+   "choices": [
+    "17",
+    "18"
+   ],
+   "answer": 1,
+   "explain": "1.0×2 ＋ 16 ＝ 18 です。",
+   "reviewed": false
+  },
+  {
+   "id": "q9-r2",
+   "lesson": 9,
+   "q": "1 mol の粒子の数は？",
+   "choices": [
+    "6.0×10²³ 個",
+    "100 個"
+   ],
+   "answer": 0,
+   "explain": "1 mol は 6.0×10²³ 個の粒子の集まりです（アボガドロ定数）。",
+   "reviewed": false
+  },
+  {
+   "id": "q9-r3",
+   "lesson": 9,
+   "q": "水 18 g は何 mol？",
+   "choices": [
+    "1 mol",
+    "18 mol"
+   ],
+   "answer": 0,
+   "explain": "18 g ÷ 18 g/mol ＝ 1 mol です。",
    "reviewed": false
   },
   {
