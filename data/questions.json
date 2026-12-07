@@ -2672,6 +2672,146 @@
    "reviewed": false
   },
   {
+   "id": "p12-1",
+   "lesson": 12,
+   "q": "塩酸 HCl と水酸化ナトリウム NaOH の中和でできるものは？",
+   "choices": [
+    "NaCl と H₂O",
+    "NaOH と HCl",
+    "Na と Cl₂",
+    "H₂ と O₂"
+   ],
+   "answer": 0,
+   "explain": "HCl ＋ NaOH → NaCl ＋ H₂O。塩と水ができます。",
+   "reviewed": false
+  },
+  {
+   "id": "p12-10",
+   "lesson": 12,
+   "q": "「塩（えん）」の説明として正しいものは？",
+   "choices": [
+    "食塩だけのこと",
+    "酸の陰イオンと塩基の陽イオンからできた化合物",
+    "酸性の物質",
+    "水に溶けない物質"
+   ],
+   "answer": 1,
+   "explain": "塩は化合物の仲間の名前で、食塩（塩化ナトリウム）はその一つです。",
+   "reviewed": false
+  },
+  {
+   "id": "p12-2",
+   "lesson": 12,
+   "q": "0.10 mol/L の塩酸 20 mL をちょうど中和する、0.10 mol/L の NaOH 水溶液は何 mL？",
+   "choices": [
+    "10 mL",
+    "20 mL",
+    "40 mL",
+    "200 mL"
+   ],
+   "answer": 1,
+   "explain": "濃度が同じで、どちらも H⁺・OH⁻ を 1 個ずつ出すので、同じ 20 mL です。",
+   "reviewed": false
+  },
+  {
+   "id": "p12-3",
+   "lesson": 12,
+   "q": "0.20 mol/L の NaOH 水溶液 10 mL でちょうど中和される、0.10 mol/L の塩酸は何 mL？",
+   "choices": [
+    "5 mL",
+    "10 mL",
+    "20 mL",
+    "40 mL"
+   ],
+   "answer": 2,
+   "explain": "OH⁻ は 0.20 × 0.010 ＝ 0.0020 mol。塩酸は 0.0020 ÷ 0.10 ＝ 0.020 L ＝ 20 mL です。",
+   "reviewed": false
+  },
+  {
+   "id": "p12-4",
+   "lesson": 12,
+   "q": "H₂SO₄ ＋ 2NaOH → Na₂SO₄ ＋ 2H₂O でできる塩の名前は？",
+   "choices": [
+    "硫酸ナトリウム",
+    "塩化ナトリウム",
+    "水酸化ナトリウム",
+    "炭酸ナトリウム"
+   ],
+   "answer": 0,
+   "explain": "Na₂SO₄ は硫酸ナトリウムです。",
+   "reviewed": false
+  },
+  {
+   "id": "p12-5",
+   "lesson": 12,
+   "q": "塩酸にフェノールフタレイン液を入れ、NaOH 水溶液を少しずつ加えた。液が赤くなるのは？",
+   "choices": [
+    "酸性のあいだ",
+    "塩基性になったとき",
+    "はじめから赤い",
+    "ずっと無色"
+   ],
+   "answer": 1,
+   "explain": "フェノールフタレイン液は、酸性・中性で無色、塩基性で赤色になります。",
+   "reviewed": false
+  },
+  {
+   "id": "p12-6",
+   "lesson": 12,
+   "q": "胃薬（制酸薬）の成分として使われるものは？",
+   "choices": [
+    "塩化ナトリウム",
+    "酸化マグネシウム",
+    "クエン酸",
+    "酢酸"
+   ],
+   "answer": 1,
+   "explain": "酸化マグネシウムは塩基性で、胃液の塩酸を中和します。",
+   "reviewed": false
+  },
+  {
+   "id": "p12-7",
+   "lesson": 12,
+   "q": "酢酸と水酸化ナトリウムの中和でできる塩は？",
+   "choices": [
+    "塩化ナトリウム",
+    "酢酸ナトリウム",
+    "炭酸ナトリウム",
+    "水酸化酢酸"
+   ],
+   "answer": 1,
+   "explain": "CH₃COOH ＋ NaOH → CH₃COONa ＋ H₂O。酢酸ナトリウムです。",
+   "reviewed": false
+  },
+  {
+   "id": "p12-8",
+   "lesson": 12,
+   "q": "ふくらし粉（重曹など）で生地がふくらむのは、何という気体が出るから？",
+   "choices": [
+    "酸素",
+    "水素",
+    "二酸化炭素",
+    "窒素"
+   ],
+   "answer": 2,
+   "explain": "重曹（炭酸水素ナトリウム）が酸と反応すると、二酸化炭素が出ます。",
+   "reviewed": false
+  },
+  {
+   "id": "p12-9",
+   "lesson": 12,
+   "q": "血液に少しの酸が入っても pH がほとんど変わらないはたらきを何という？",
+   "choices": [
+    "中和点",
+    "緩衝作用",
+    "電離",
+    "昇華"
+   ],
+   "answer": 1,
+   "explain": "炭酸水素イオンなどが H⁺ を受け取って、pH を保ちます。これを緩衝作用といいます。",
+   "reviewed": false
+  },
+  {
    "id": "q12-1",
    "lesson": 12,
    "q": "塩酸 HCl と水酸化ナトリウム NaOH の中和でできる塩は？",
@@ -2698,6 +2838,20 @@
    "answer": 1,
    "explain": "H⁺ + OH⁻ → H₂O。これが中和の中心の反応です。",
    "reviewed": false
+  },
+  {
+   "lesson": 12,
+   "reviewed": false,
+   "id": "q12-3",
+   "q": "硫酸 H₂SO₄ 1 mol をちょうど中和する水酸化ナトリウム NaOH は？",
+   "choices": [
+    "0.5 mol",
+    "1 mol",
+    "2 mol",
+    "4 mol"
+   ],
+   "answer": 2,
+   "explain": "H₂SO₄ は H⁺ を 2 個出すので、OH⁻ も 2 mol 必要です（H₂SO₄ ＋ 2NaOH → Na₂SO₄ ＋ 2H₂O）。"
   },
   {
    "id": "q12-a",
@@ -2739,6 +2893,42 @@
    ],
    "answer": 0,
    "explain": "炭酸水素ナトリウムが酸と反応して、二酸化炭素の泡が出ます。",
+   "reviewed": false
+  },
+  {
+   "id": "q12-r1",
+   "lesson": 12,
+   "q": "酸が水に溶けて出すイオンは？",
+   "choices": [
+    "H⁺",
+    "OH⁻"
+   ],
+   "answer": 0,
+   "explain": "酸は水素イオン H⁺ を出します。OH⁻ を出すのは塩基です。",
+   "reviewed": false
+  },
+  {
+   "id": "q12-r2",
+   "lesson": 12,
+   "q": "pH 3 の水溶液は？",
+   "choices": [
+    "酸性",
+    "塩基性"
+   ],
+   "answer": 0,
+   "explain": "pH が 7 より小さいので酸性です。",
+   "reviewed": false
+  },
+  {
+   "id": "q12-r3",
+   "lesson": 12,
+   "q": "酢酸は、強酸と弱酸のどちら？",
+   "choices": [
+    "強酸",
+    "弱酸"
+   ],
+   "answer": 1,
+   "explain": "酢酸は水の中で一部だけ電離する弱酸です。",
    "reviewed": false
   },
   {
