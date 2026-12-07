@@ -181,6 +181,11 @@ def main() -> int:
                 errors.append(f"categories.json life/{g.get('id')}: unknown category '{k}'")
     life_ids = {g["id"] for g in json.loads((DATA / "categories.json").read_text(encoding="utf-8")).get("life", [])}
 
+    # hidden_compounds.json: compounds shown in lists only with くわしい表示
+    for i in json.loads((DATA / "hidden_compounds.json").read_text(encoding="utf-8"))["ids"]:
+        if i not in idset:
+            errors.append(f"hidden_compounds.json: unknown compound '{i}'")
+
     # questions.json: 4 choices, answer 0-3, unique ids
     qdoc = json.loads((DATA / "questions.json").read_text(encoding="utf-8"))["questions"]
     qids = [q.get("id") for q in qdoc]

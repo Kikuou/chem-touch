@@ -2,7 +2,7 @@
 // ?life=<id> limits it to one 身近なもの group (食品, からだ, ...; views/life.js).
 import { esc, isDark, formulaHtml } from '../core/dom.js';
 import { icon } from '../core/icons.js';
-import { compounds, categories, lifeGroups, thumbs } from '../core/data.js';
+import { shownCompounds, categories, lifeGroups, thumbs } from '../core/data.js';
 import { search } from '../core/search.js';
 import { setQuery, goBack } from '../core/router.js';
 import { getRDKit, preloadRDKit, depict } from '../mol/rdkit.js';
@@ -55,7 +55,7 @@ async function fillThumbs(root, list) {
 }
 
 export async function renderLibrary({ el, query }) {
-  const [all, allCats, groups, pre] = await Promise.all([compounds(), categories(), lifeGroups(), thumbs()]);
+  const [all, allCats, groups, pre] = await Promise.all([shownCompounds(), categories(), lifeGroups(), thumbs()]);
   PRE = pre;
   const life = groups.find((g) => g.id === query.get('life') && !g.planned) || null;
   // a 身近なもの group: only its categories and their compounds

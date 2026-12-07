@@ -4,7 +4,7 @@
 //   #/quiz?id=<id>    a given molecule
 import { esc } from '../core/dom.js';
 import { icon } from '../core/icons.js';
-import { compound, compounds, sdf as loadSdf } from '../core/data.js';
+import { compound, shownCompounds, sdf as loadSdf } from '../core/data.js';
 import { navigate } from '../core/router.js';
 import { mountMolPanel } from '../mol/molpanel.js';
 import { matchFunctionalGroups, highlightGroups } from '../mol/fgroups.js';
@@ -12,7 +12,7 @@ import { matchFunctionalGroups, highlightGroups } from '../mol/fgroups.js';
 const score = { right: 0, total: 0 }; // this visit only
 
 export async function renderQuiz({ el, query, isCurrent }) {
-  const list = (await compounds()).filter((c) => c.kind !== 'crystal' && c.smiles);
+  const list = (await shownCompounds()).filter((c) => c.kind !== 'crystal' && c.smiles);
   el.innerHTML = `
   <div class="page wide">
     <header class="topbar">

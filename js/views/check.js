@@ -7,6 +7,7 @@ import { esc, prefs } from '../core/dom.js';
 import { icon } from '../core/icons.js';
 import { goBack, setQuery } from '../core/router.js';
 import { lessonPlan } from '../core/data.js';
+import { isDetail } from '../core/detail.js';
 import { doneMap } from '../lesson/progress.js';
 import { KINDS } from '../lab/calc.js';
 import { glossary, linkTerms } from '../lesson/glossary.js';
@@ -35,7 +36,7 @@ export async function renderCheck({ el }) {
     <div class="menu">${Object.entries(KINDS).map(([k, v]) => row(`#/lab/calc?k=${k}`, 'chart', esc(v.title), '', cdone[k] ? '<span class="ls-ok">✓</span>' : '')).join('')}</div>
     <h2 class="section-title">分子と電子</h2>
     <div class="menu">${row('#/quiz', 'quiz', '官能基クイズ', '分子の中の官能基をタップで答える')}
-      ${row('#/build/practice', 'build', '書きかえ練習', '構造式・示性式などの書きかえ')}
+      ${isDetail() ? row('#/build/practice', 'build', '書きかえ練習', '構造式・示性式などの書きかえ') : ''}
       ${row('#/electron', 'shell', '電子配置ビルダー', 'K殻・L殻・M殻に電子を入れる')}
       ${row('#/lab/sort', 'table', 'なかまわけ', '純物質と混合物・単体と化合物・酸性と塩基性')}</div>
     <h2 class="section-title">ことば</h2>

@@ -6,7 +6,8 @@
 import { esc, el as h, prefs } from '../core/dom.js';
 import { icon } from '../core/icons.js';
 import { setQuery } from '../core/router.js';
-import { compound, compounds, sdf as loadSdf, practiceSet } from '../core/data.js';
+import { isDetail } from '../core/detail.js';
+import { compound, compounds, shownCompounds, sdf as loadSdf, practiceSet } from '../core/data.js';
 import { getRDKit } from '../mol/rdkit.js';
 import { NOTATIONS, LADDER, prepare, render, molblockFromSmiles } from '../mol/notations.js';
 import { Viewer3D, webglAvailable } from '../mol/viewer3d.js';
@@ -20,7 +21,7 @@ const STEP_NOTE = [
 
 // sheet listing the molecules of the practice set
 export async function pickMolecule(current) {
-  const [set, list] = await Promise.all([practiceSet(), compounds()]);
+  const [set, list] = await Promise.all([practiceSet(), shownCompounds()]);
   const byId = new Map(list.map((c) => [c.id, c]));
   return new Promise((resolve) => {
     const back = h(`
@@ -99,8 +100,8 @@ export async function renderNotation({ el, query, subShell }) {
         </section>`).join('')}
     </div>
     <div class="stack">
-      <a class="btn primary block" href="#/build/practice${c ? `?focus=${encodeURIComponent(c.id)}` : ''}">${icon('quiz')}書きかえ練習をする</a>
-      <a class="btn block" href="#/build/draw?smiles=${encodeURIComponent(c ? c.smiles : smiles)}">${icon('build')}この分子を描いてみる</a>
+      ${isDetail() ? `<a class="btn primary block" href="#/build/practice${c ? `?focus=${encodeURIComponent(c.id)}` : ''}">${icon('quiz')}書きかえ練習をする</a>` : ''}
+      <a class="btn${isDetail() ? '' : ' primary'} block" href="#/build/draw?smiles=${encodeURIComponent(c ? c.smiles : smiles)}">${icon('build')}この分子を描いてみる</a>
     </div>`;
 
   const big = content.querySelector('.nt-big');

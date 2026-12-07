@@ -2,18 +2,16 @@
  "id": "2027",
  "label": "2027年度",
  "reviewed": false,
- "note": "Lesson plan (docs/plan.md 提案11). parts: catalog ids (js/lesson/catalog.js) in the order of use; colorcards / end3: ids in data/questions.json. reviewed: false = topics and questions are drafts.",
+ "note": "Lesson plan (docs/plan.md 提案11), rebuilt in 2026-12 for the decided schedule: 第1回 introduction, states of matter in 第6回, 小テスト in 第8回 and 第14回 (30 min each), 第15回 review for the final exam. parts: catalog ids (js/lesson/catalog.js) in the order of use; colorcards / end3: ids in data/questions.json. reviewed: false = topics and questions are drafts.",
  "lessons": [
   {
    "no": 1,
-   "title": "物質を見分ける・物質の三態",
-   "topic": "水・空気・食塩水・牛乳、ドライアイス、消毒用アルコールが乾く理由",
+   "title": "導入・物質を見分ける",
+   "topic": "化学は私たちのくらしのどこにあるか。水・空気・食塩水・牛乳はどの仲間？",
    "parts": [
     "lab:sort",
-    "lab:states",
     "compound:water",
-    "compound:carbon-dioxide",
-    "compound:ethanol"
+    "compound:carbon-dioxide"
    ],
    "colorcards": [
     "q1-1",
@@ -33,10 +31,12 @@
     "periodic:body",
     "electron:C",
     "electron:O",
-    "electron:N"
+    "electron:N",
+    "electron"
    ],
    "colorcards": [
     "q2-1",
+    "q2-3",
     "q2-2"
    ],
    "end3": [
@@ -53,7 +53,8 @@
     "periodic",
     "periodic:mineral",
     "electron:Na",
-    "electron:Cl"
+    "electron:Cl",
+    "periodic:ie"
    ],
    "colorcards": [
     "q3-1",
@@ -87,13 +88,14 @@
   {
    "no": 5,
    "title": "共有結合と分子の形",
-   "topic": "水と CO₂ の形の違い、電子のかたより（極性）",
+   "topic": "水と CO₂ の形の違い、電子のかたより（極性）。グループワーク：3D で分子の形を見くらべる",
    "parts": [
     "bond:covalent",
     "compound:water",
     "compound:carbon-dioxide",
     "compound:methane",
-    "compound:ammonia"
+    "compound:ammonia",
+    "periodic:en"
    ],
    "colorcards": [
     "q5-1",
@@ -107,17 +109,20 @@
   },
   {
    "no": 6,
-   "title": "分子間力と物質のなりたち",
-   "topic": "水が 100 ℃ まで沸騰しない理由（水素結合）、水と油、氷が浮く、鉛筆の芯とダイヤ、アルミ箔",
+   "title": "分子間力と三態",
+   "topic": "水が 100 ℃ まで沸騰しない理由（水素結合）、ドライアイス、水と油、氷が浮く、鉛筆の芯とダイヤ、アルミ箔",
    "parts": [
+    "lab:states",
     "lab:attract",
     "series:alkane",
+    "series:alkanol",
     "compound:diamond",
     "compound:graphite",
     "lab:metal"
    ],
    "colorcards": [
     "q6-1",
+    "q6-3",
     "q6-2"
    ],
    "end3": [
@@ -129,7 +134,7 @@
   {
    "no": 7,
    "title": "炭素がつくる分子と官能基",
-   "topic": "都市ガスとお酒を構造式で書く、お酢、果物の香り、あぶらの飽和／不飽和",
+   "topic": "都市ガスとお酒を構造式で書く、お酢、果物の香り、あぶらの飽和／不飽和。グループワーク：分子を描いて、3D でくらべる",
    "parts": [
     "notation:acetic-acid",
     {
@@ -138,8 +143,7 @@
      "sub": "なぞって描く（都市ガスとお酒）"
     },
     "quiz",
-    "compare:oleic-elaidic",
-    "practice"
+    "compare:oleic-elaidic"
    ],
    "colorcards": [
     "q7-1",
@@ -153,9 +157,13 @@
   },
   {
    "no": 8,
-   "title": "原子量・分子量とモル",
+   "title": "小テスト①、原子量・分子量とモル",
    "topic": "角砂糖1個・水コップ1杯は何 mol？",
    "parts": [
+    {
+     "card": "小テスト①（30分）",
+     "sub": "範囲は第2〜7回"
+    },
     "lab:mwcount",
     "lab:molscale",
     "compound:sucrose",
@@ -281,44 +289,44 @@
   },
   {
    "no": 14,
-   "title": "食べものと体の化学",
-   "topic": "糖質・脂質・タンパク質、消化、ビタミンの水溶性／脂溶性",
+   "title": "小テスト②、食べもの・体・くすり・くらしの化学",
+   "topic": "糖質・脂質・タンパク質、消化、ビタミンの水溶性／脂溶性、くすりの分子、せっけん。グループワーク：鏡像体をくらべる",
    "parts": [
+    {
+     "card": "小テスト②（30分）",
+     "sub": "範囲は第8〜13回"
+    },
     "life:food",
     "compare:glucose-anomers",
     "compare:c18-fatty-acids",
-    "library:amino-acid",
-    "library:vitamin"
+    "compare:alanine-enantiomers",
+    "life:medical",
+    "compound:aspirin"
    ],
    "colorcards": [
     "q14-1",
-    "q14-2"
+    "q14-2",
+    "q15-2"
    ],
    "end3": [
     "q14-a",
     "q14-b",
-    "q14-c"
+    "q15-1"
    ]
   },
   {
    "no": 15,
-   "title": "くすり・くらしの化学と総まとめ",
-   "topic": "くすりの分子、せっけんが油を落とすしくみ、プラスチック",
+   "title": "総まとめと期末試験の要点確認",
+   "topic": "15回のふり返り。化学は私たちのくらしのどこにあったか",
    "parts": [
-    "life:medical",
-    "compound:aspirin",
-    "compound:acetaminophen",
-    "lab:review"
+    "lab:review",
+    {
+     "card": "期末試験の要点",
+     "sub": "出題の範囲と形式をスライドで確認"
+    }
    ],
-   "colorcards": [
-    "q15-1",
-    "q15-2"
-   ],
-   "end3": [
-    "q15-a",
-    "q15-b",
-    "q15-c"
-   ]
+   "colorcards": [],
+   "end3": []
   }
  ]
 }

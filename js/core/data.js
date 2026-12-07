@@ -1,6 +1,8 @@
 // Loading of the static JSON/SDF files in data/. Everything is cached for
 // the lifetime of the page; nothing is sent anywhere.
 
+import { isDetail } from './detail.js';
+
 const base = new URL('../../data/', import.meta.url);
 const cache = new Map();
 
@@ -12,6 +14,15 @@ function getJSON(name) {
     }).catch((e) => { cache.delete(name); throw e; }));
   }
   return cache.get(name);
+}
+
+// compounds shown in lists (library, search, quiz): without くわしい表示 the
+// ones in data/hidden_compounds.json (naming practice only) are left out
+export async function shownCompounds() {
+  const [all, hidden] = await Promise.all([compounds(), getJSON('hidden_compounds.json')]);
+  if (isDetail()) return all;
+  const h = new Set(hidden.ids);
+  return all.filter((c) => !h.has(c.id));
 }
 
 export async function compounds() {

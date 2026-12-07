@@ -11,6 +11,7 @@
 // offers sharing (D-3).
 import { esc, el as h, formulaHtml, isDark, prefs, toast } from '../core/dom.js';
 import { icon } from '../core/icons.js';
+import { isDetail } from '../core/detail.js';
 import { setQuery, navigate, goBack } from '../core/router.js';
 import { openShareSheet, smilesHash } from '../core/share.js';
 import { getRDKit, molGraph, preloadRDKit, depict } from '../mol/rdkit.js';
@@ -513,17 +514,17 @@ export async function renderBuild({ el, query }) {
         <div class="bt-art">${notationArt()}</div>
         <div><b>書き方くらべ</b><span>同じ分子を、構造式・簡略構造式・骨格構造式・示性式で見くらべる</span></div>
       </a>
-      <a class="bt-card" href="#/build/practice">
+      ${isDetail() ? `<a class="bt-card" href="#/build/practice">
         <div class="bt-art small">${practiceArt()}</div>
         <div><b>書きかえ練習</b><span>出された書き方を見て、別の書き方で答える</span></div>
-      </a>
+      </a>` : ''}
       <a class="bt-card" href="#/build/draw">
         <div class="bt-art small">${drawArt()}</div>
         <div><b>なぞって描く</b><span>指でなぞると炭素の鎖。部品をつけて分子を描く。3D でも見られる</span></div>
       </a>
     </div>
     ${recent.length ? `<h2 class="section-title">マイ分子</h2><div class="chips-row" style="padding:0">${recent.map((m) => `<a class="chip" href="${esc(viewHash(m.smiles, m.name, { from: 'mine' }))}">${esc(m.name)}</a>`).join('')}<a class="chip" href="#/build/mine">すべて ›</a></div>` : ''}
-    <p class="small muted" style="margin-top:16px">炭素数・二重結合・官能基を選んで作る方法（炭素鎖から始める）は、「なぞって描く」の「ほか」にあります。</p>
+    <p class="small muted" style="margin-top:16px">「その他」で「くわしい表示」をオンにすると、書きかえ練習と、炭素数・二重結合・官能基を選んで作る方法（炭素鎖から始める）も使えます。</p>
   </div>`;
   return null;
 }

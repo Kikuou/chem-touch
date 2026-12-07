@@ -3,7 +3,7 @@
 // trace with a finger for a carbon chain, drop parts on atoms. The result
 // sheet at the bottom shows the name, the formula and the 示性式; opened, it
 // offers 書き方を見る, 3D, saving and sharing. The carbon-chain builder is in
-// 「ほか」; SMILES input and the advanced editor too, with くわしい表示.
+// 「ほか」 with くわしい表示, as are SMILES input and the advanced editor.
 import { esc, el as h, prefs, toast } from '../core/dom.js';
 import { icon } from '../core/icons.js';
 import { setQuery, goBack } from '../core/router.js';
@@ -68,7 +68,7 @@ export async function renderSketch({ el, query }) {
     onClose: () => goBack('#/build'),
     onChange: () => update(),
     extraMore: [
-      { act: 'chain', label: `${icon('build')}炭素鎖から始める（炭素数・二重結合・官能基を選ぶ）` },
+      { act: 'chain', label: `${icon('build')}炭素鎖から始める（炭素数・二重結合・官能基を選ぶ）`, detail: true },
       { act: 'smiles', label: 'SMILES で入力', detail: true },
       { act: 'advanced', label: `${icon('expand')}上級エディタ（すべての元素・電荷など）`, detail: true },
     ],
