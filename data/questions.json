@@ -1632,6 +1632,146 @@
    "reviewed": false
   },
   {
+   "id": "p8-1",
+   "lesson": 8,
+   "q": "窒素原子 1 mol の質量は、およそ何 g？（原子量 N 14）",
+   "choices": [
+    "3 g",
+    "7 g",
+    "14 g",
+    "15 g"
+   ],
+   "answer": 2,
+   "explain": "原子量に g をつけたものが 1 mol の質量です。窒素は 14 g です。",
+   "reviewed": false
+  },
+  {
+   "id": "p8-10",
+   "lesson": 8,
+   "q": "原子量の基準になっている原子は？",
+   "choices": [
+    "水素 ¹H",
+    "炭素 ¹²C",
+    "酸素 ¹⁶O",
+    "鉄 ⁵⁶Fe"
+   ],
+   "answer": 1,
+   "explain": "炭素原子 ¹²C の質量を 12 として、ほかの原子の質量をくらべています。",
+   "reviewed": false
+  },
+  {
+   "id": "p8-2",
+   "lesson": 8,
+   "q": "リチウム原子 1 mol の質量は、およそ何 g？（原子量 Li 6.9）",
+   "choices": [
+    "約 3 g",
+    "約 7 g",
+    "約 14 g",
+    "約 21 g"
+   ],
+   "answer": 1,
+   "explain": "原子量 6.9 に g をつけて、約 7 g です。",
+   "reviewed": false
+  },
+  {
+   "id": "p8-3",
+   "lesson": 8,
+   "q": "メタン CH₄ の分子量は？（C 12、H 1.0）",
+   "choices": [
+    "13",
+    "16",
+    "17",
+    "48"
+   ],
+   "answer": 1,
+   "explain": "12 ＋ 1.0×4 ＝ 16 です。",
+   "reviewed": false
+  },
+  {
+   "id": "p8-4",
+   "lesson": 8,
+   "q": "ブドウ糖 C₆H₁₂O₆ の分子量は？（C 12、H 1.0、O 16）",
+   "choices": [
+    "29",
+    "90",
+    "180",
+    "342"
+   ],
+   "answer": 2,
+   "explain": "12×6 ＋ 1.0×12 ＋ 16×6 ＝ 72 ＋ 12 ＋ 96 ＝ 180 です。",
+   "reviewed": false
+  },
+  {
+   "id": "p8-5",
+   "lesson": 8,
+   "q": "塩化ナトリウム NaCl の式量は？（Na 23、Cl 35.5）",
+   "choices": [
+    "35.5",
+    "46",
+    "58.5",
+    "71"
+   ],
+   "answer": 2,
+   "explain": "23 ＋ 35.5 ＝ 58.5 です。",
+   "reviewed": false
+  },
+  {
+   "id": "p8-6",
+   "lesson": 8,
+   "q": "二酸化炭素 88 g は何 mol？（CO₂ の分子量 44）",
+   "choices": [
+    "0.5 mol",
+    "1 mol",
+    "2 mol",
+    "44 mol"
+   ],
+   "answer": 2,
+   "explain": "88 g ÷ 44 g/mol ＝ 2 mol です。",
+   "reviewed": false
+  },
+  {
+   "id": "p8-7",
+   "lesson": 8,
+   "q": "水 0.5 mol の質量は？（H₂O の分子量 18）",
+   "choices": [
+    "9 g",
+    "18 g",
+    "36 g",
+    "0.5 g"
+   ],
+   "answer": 0,
+   "explain": "0.5 mol × 18 g/mol ＝ 9 g です。",
+   "reviewed": false
+  },
+  {
+   "id": "p8-8",
+   "lesson": 8,
+   "q": "水 1 mol に含まれる水分子の数は？",
+   "choices": [
+    "18 個",
+    "6.0×10²³ 個",
+    "1.0×10¹⁸ 個",
+    "6.0×10²⁴ 個"
+   ],
+   "answer": 1,
+   "explain": "どの物質でも 1 mol には 6.0×10²³ 個の粒子が含まれます。",
+   "reviewed": false
+  },
+  {
+   "id": "p8-9",
+   "lesson": 8,
+   "q": "酸素 O₂ 2 mol の質量は？（O 16）",
+   "choices": [
+    "16 g",
+    "32 g",
+    "64 g",
+    "128 g"
+   ],
+   "answer": 2,
+   "explain": "O₂ の分子量は 32。2 mol × 32 g/mol ＝ 64 g です。",
+   "reviewed": false
+  },
+  {
    "id": "q8-1",
    "lesson": 8,
    "q": "水 H₂O の分子量は？（原子量 H=1, O=16）",
@@ -1658,6 +1798,20 @@
    "answer": 1,
    "explain": "この数をアボガドロ定数といいます。",
    "reviewed": false
+  },
+  {
+   "lesson": 8,
+   "reviewed": false,
+   "id": "q8-3",
+   "q": "水 36 g は何 mol？（H₂O の分子量 18）",
+   "choices": [
+    "1 mol",
+    "2 mol",
+    "18 mol",
+    "36 mol"
+   ],
+   "answer": 1,
+   "explain": "36 g ÷ 18 g/mol ＝ 2 mol です。"
   },
   {
    "id": "q8-a",
@@ -1699,6 +1853,42 @@
    ],
    "answer": 0,
    "explain": "1 mol の質量は、分子量に g をつけた値です。",
+   "reviewed": false
+  },
+  {
+   "id": "q8-r1",
+   "lesson": 8,
+   "q": "都市ガスのおもな成分は？",
+   "choices": [
+    "メタン",
+    "エタノール"
+   ],
+   "answer": 0,
+   "explain": "都市ガスのおもな成分はメタン CH₄ です。エタノールはお酒の成分です。",
+   "reviewed": false
+  },
+  {
+   "id": "q8-r2",
+   "lesson": 8,
+   "q": "酢酸にある官能基は？",
+   "choices": [
+    "ヒドロキシ基（−OH）",
+    "カルボキシ基（−COOH）"
+   ],
+   "answer": 1,
+   "explain": "酢酸 CH₃COOH はカルボキシ基をもつカルボン酸です。",
+   "reviewed": false
+  },
+  {
+   "id": "q8-r3",
+   "lesson": 8,
+   "q": "炭素原子間に二重結合をもつ炭化水素は？",
+   "choices": [
+    "アルカン",
+    "アルケン"
+   ],
+   "answer": 1,
+   "explain": "二重結合をもつのはアルケン。単結合だけのものがアルカンです。",
    "reviewed": false
   },
   {
