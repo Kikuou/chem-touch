@@ -474,7 +474,7 @@ await m2.goto(BASE + '#/lesson/7');
 await m2.waitForSelector('.ls-flow');
 assert.equal(await m2.locator('.ls-flow > a').count(), 4);
 assert.match(await m2.getAttribute('.ls-flow > a >> nth=0', 'href'), /#\/build\/notation\?id=acetic-acid/);
-assert.equal(await m2.locator('[href$="/lesson/7/ask"]').count(), 0, 'no teacher button for students');
+assert.equal(await m2.locator('[href*="/lesson/7/ask"]').count(), 0, 'no teacher button for students');
 await m2.click('.ls-flow > a >> nth=3');
 await m2.waitForURL(/#\/compare\/oleic-elaidic$/);
 await m2.goto(BASE + '#/lesson/1');
@@ -515,7 +515,7 @@ step('おわりの3問: 3 right answers -> 3/3, kept on this device; 基礎の�
 
 await m2.evaluate(() => localStorage.setItem('chemtouch:detail', '1'));
 await m2.goto(BASE + '#/lesson/7');
-await m2.click('[href$="/lesson/7/ask"]');
+await m2.click('[href*="/lesson/7/ask?set=cc"]');
 await m2.waitForSelector('.ls-ask-o');
 assert.equal(await m2.locator('.ls-ask-o > div').count(), 4);
 assert.equal(await m2.evaluate(() => getComputedStyle(document.querySelector('.nav')).display), 'none');
@@ -527,6 +527,72 @@ assert.match(m2.url(), /i=1/);
 assert.equal(await m2.locator('.ls-ask-o > div.ok').count(), 0, 'the next question starts hidden');
 await m2.evaluate(() => localStorage.removeItem('chemtouch:detail'));
 step('いっせい問題 (teacher): 4 coloured choices, 答えを見せる marks the right one, next question');
+
+// 第2回: 前回の復習 (A/B), きょうのノート (tap a blank), 練習問題 (retry the wrong ones)
+await m2.evaluate(() => ['lesson:notes', 'lesson:practice'].forEach((k) => localStorage.removeItem('chemtouch:' + k)));
+await m2.goto(BASE + '#/lesson/2');
+await m2.waitForSelector('.ls-flow');
+assert.deepEqual(await m2.locator('.ls-sec').allTextContents(), ['前回の復習', 'きょうのノート', 'きょうの流れ', 'いっせい問題', 'おわりの3問', '練習問題']);
+assert.equal(await m2.locator('.ls-box >> nth=0 >> .ls-ccrow i').count(), 2);
+await m2.click('a[href="#/card?n=2"]');
+await m2.waitForSelector('.cc-grid.cc-two');
+assert.deepEqual(await m2.locator('.cc-grid button').evaluateAll((bs) => bs.map((b) => b.dataset.key)), ['A', 'B']);
+await m2.evaluate(() => localStorage.setItem('chemtouch:detail', '1'));
+await m2.goto(BASE + '#/lesson/2/ask?set=review');
+await m2.waitForSelector('.ls-ask-o');
+assert.equal(await m2.locator('.ls-ask-o > div').count(), 2);
+assert.match(await m2.textContent('.ls-ask-k'), /前回の復習 1 \/ 3/);
+await m2.evaluate(() => localStorage.removeItem('chemtouch:detail'));
+step('第2回: 前回の復習 is an A/B colour card (2 big buttons; 2 choices on the projector); sections in order');
+
+await m2.goto(BASE + '#/lesson/2/notes');
+await m2.waitForSelector('.ln-b');
+const nBl = await m2.locator('.ln-b').count();
+assert.ok(nBl >= 18, `blanks: ${nBl}`);
+assert.equal(await m2.locator('.ln-b >> nth=0').evaluate((b) => getComputedStyle(b.querySelector('span')).visibility), 'hidden');
+const bl0 = await m2.locator('.ln-b >> nth=0').boundingBox();
+assert.ok(bl0.height >= 34, 'a blank is big enough for a finger');
+await m2.touchscreen.tap(bl0.x + bl0.width / 2, bl0.y + bl0.height / 2);
+await m2.waitForSelector('.ln-b.on');
+assert.equal(await m2.textContent('.ln-b.on'), '原子');
+assert.equal(await m2.textContent('.ln-cnt'), `1 / ${nBl}`);
+await m2.reload();
+await m2.waitForSelector('.ln-b.on');
+assert.equal(await m2.locator('.ln-b.on').count(), 1, 'the open blank is kept on this device');
+await m2.click('[data-act="all"]');
+assert.equal(await m2.locator('.ln-b.on').count(), nBl);
+await m2.click('[data-act="none"]');
+assert.equal(await m2.locator('.ln-b.on').count(), 0);
+assert.equal(await m2.evaluate(() => document.documentElement.scrollWidth), 375, 'no sideways scroll');
+step(`きょうのノート: ${nBl} blanks; a tap shows 「原子」, kept after reload; 全部ひらく / 全部かくす`);
+
+await m2.goto(BASE + '#/lesson/2/practice');
+const pids = await m2.evaluate(async () => (await (await fetch('data/plans/2027.json')).json()).lessons.find((l) => l.no === 2).practice);
+assert.equal(pids.length, 10);
+for (const [k, id] of pids.entries()) {
+  await m2.waitForSelector('.ls-q-o [data-k]');
+  const wrongK = (answers[id] + 1) % 4;
+  await m2.click(`.ls-q-o [data-k="${k < 2 ? wrongK : answers[id]}"]`);
+  await m2.click('[data-act="next"]');
+}
+await m2.waitForSelector('.ls-res');
+assert.match(await m2.textContent('.ls-res-big'), /^8/);
+assert.deepEqual(await m2.evaluate(() => JSON.parse(localStorage.getItem('chemtouch:lesson:practice'))['2']), { score: 8, total: 10 });
+await m2.click('[data-act="wrong"]');
+for (const id of pids.slice(0, 2)) {
+  await m2.waitForSelector('.ls-q-o [data-k]');
+  assert.match(await m2.textContent('.ls-q-p'), /まちがえた問題/);
+  await m2.click(`.ls-q-o [data-k="${answers[id]}"]`);
+  await m2.click('[data-act="next"]');
+}
+await m2.waitForSelector('.ls-res');
+assert.match(await m2.textContent('.ls-res-big'), /^2/);
+assert.equal(await m2.locator('[data-act="wrong"]').count(), 0);
+assert.deepEqual(await m2.evaluate(() => JSON.parse(localStorage.getItem('chemtouch:lesson:practice'))['2']), { score: 8, total: 10 }, 'a retry does not change the result');
+await m2.goto(BASE + '#/lessons');
+await m2.waitForSelector('.ls-list');
+assert.match(await m2.textContent('.ls-list > a >> nth=1'), /練 8\/10/);
+step('練習問題: 10 questions, 2 wrong -> 8/10 kept; the 2 wrong ones again -> 2/2; 目次 shows 練 8/10');
 
 // 授業をつくる (teacher, behind くわしい表示): edit a draft, try it on this device
 await m2.evaluate(() => localStorage.setItem('chemtouch:detail', '1'));

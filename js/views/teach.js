@@ -4,7 +4,8 @@
 //   - lessons: add, delete, reorder; title and 身近な話題
 //   - parts of a lesson: add from the catalog (or a molecule, or a topic
 //     card with words only), reorder, remove
-//   - questions of the colour card and おわりの3問, from the question bank
+//   - questions of 前回の復習, the colour card, おわりの3問 and 練習問題, from
+//     the question bank (きょうのノート is kept as it is in the file)
 //   - この端末でためす: the whole app uses the draft on this device
 //   - 書き出す: download the plan file (and copy it) to put on GitHub as
 //     data/plans/<年度>.json
@@ -50,8 +51,11 @@ export async function renderTeach({ el, query }) {
       <div class="tc-parts">${parts.map(({ p, r }, k) => `<div class="tc-row"><span class="ls-n">${k + 1}</span><span class="tc-t">${r ? `<b>${esc(r.title)}</b><span class="ls-tag">${esc(r.tag)}</span>` : `<span class="tc-bad">${esc(partId(p) || '?')}（使えない部品）</span>`}</span>
         <button class="iconbtn" data-mv="${k}" data-d="-1" aria-label="上へ"${k ? '' : ' disabled'}>↑</button><button class="iconbtn" data-mv="${k}" data-d="1" aria-label="下へ"${k < parts.length - 1 ? '' : ' disabled'}>↓</button><button class="iconbtn" data-rm="${k}" aria-label="外す">${icon('close')}</button></div>`).join('')}</div>
       <div class="two" style="margin-top:8px"><button class="btn" data-act="addpart">${icon('build')}部品を足す</button><button class="btn" data-act="addcard">話題カードを足す</button></div>
+      <h2 class="ls-sec">前回の復習（色カード）</h2>${qsel('review', 5)}
       <h2 class="ls-sec">いっせい問題（色カード）</h2>${qsel('colorcards', 6)}
       <h2 class="ls-sec">おわりの3問</h2>${qsel('end3', 3)}
+      <h2 class="ls-sec">練習問題</h2>${qsel('practice', 20)}
+      ${(l.notes || []).length ? `<p class="small muted" style="margin:8px 4px 0">きょうのノート（${l.notes.length}文）は、授業プランのファイルで直します。</p>` : ''}
       <button class="btn block tc-danger" data-act="dellesson" style="margin-top:20px">この回を消す</button>`;
   }
 
@@ -64,7 +68,7 @@ export async function renderTeach({ el, query }) {
         <button class="btn" data-act="export">${icon('share')}書き出す</button>
       </div>
       <label class="tc-field"><span>年度の名前</span><input data-plan="label" value="${esc(draft.label || '')}"></label>
-      <div class="ls-list">${sorted.map((l) => `<button data-open="${l.no}"><span class="ls-no">${l.no}</span><span class="ls-tx"><b>${esc(l.title || '（題名なし）')}</b><span>${(l.parts || []).length} 部品 ・ 問題 ${(l.colorcards || []).length + (l.end3 || []).length}</span></span>${icon('chev')}</button>`).join('')}</div>
+      <div class="ls-list">${sorted.map((l) => `<button data-open="${l.no}"><span class="ls-no">${l.no}</span><span class="ls-tx"><b>${esc(l.title || '（題名なし）')}</b><span>${(l.parts || []).length} 部品 ・ 問題 ${['review', 'colorcards', 'end3', 'practice'].reduce((s, k) => s + (l[k] || []).length, 0)}</span></span>${icon('chev')}</button>`).join('')}</div>
       <div class="two" style="margin-top:10px"><button class="btn" data-act="addlesson">回を足す</button><button class="btn tc-danger" data-act="reset">ファイルの内容にもどす</button></div>`;
   }
 

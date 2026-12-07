@@ -85,6 +85,23 @@ for (const scheme of ['light', 'dark']) {
     await shot(p, 'card');
     await p.click('.cc-grid [data-key="B"]');
     await shot(p, 'card-up');
+    // 第2回: 前回の復習 (A/B), きょうのノート, 練習問題
+    await p.goto(BASE + '#/lesson/2');
+    await p.waitForSelector('.ls-flow');
+    await shot(p, 'lesson2-full', { fullPage: true });
+    await p.goto(BASE + '#/card?n=2');
+    await p.waitForSelector('.cc-grid');
+    await shot(p, 'card-two');
+    await p.goto(BASE + '#/lesson/2/notes');
+    await p.waitForSelector('.ln-b');
+    for (const k of [0, 1, 2, 3]) await p.click(`.ln-b >> nth=${k}`);
+    await p.evaluate(() => window.scrollTo(0, 0));
+    await shot(p, 'lesson-notes');
+    await p.evaluate(() => localStorage.removeItem('chemtouch:lesson:notes'));
+    await p.goto(BASE + '#/lesson/2/practice');
+    await p.click('.ls-q-o [data-k="1"]');
+    await p.waitForTimeout(200);
+    await shot(p, 'lesson-practice');
     await p.goto(BASE + '#/life');
     await p.waitForSelector('.lf-grid');
     await shot(p, 'life');

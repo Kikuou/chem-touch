@@ -1,7 +1,8 @@
 // What this device remembers about the lessons (nothing is sent anywhere):
 //   today's lesson  chosen on the home screen, or set by a lesson link with
 //                   ?today=1 (the teacher's QR code)
-//   できた印        the result of おわりの3問 for each lesson
+//   できた印        the result of おわりの3問 and of the 練習問題 for each lesson
+//   ノート          which blanks of きょうのノート are open, per lesson
 import { prefs } from '../core/dom.js';
 
 export function todayNo() {
@@ -13,19 +14,47 @@ export function setToday(no) {
   prefs.set('lesson:today', no ? String(no) : null);
 }
 
-export function doneMap() {
+function readMap(key) {
   try {
-    const d = JSON.parse(prefs.get('lesson:done', '{}'));
+    const d = JSON.parse(prefs.get(key, '{}'));
     return d && typeof d === 'object' ? d : {};
   } catch (e) {
     return {};
   }
 }
 
+export function doneMap() {
+  return readMap('lesson:done');
+}
+
 export function setDone(no, score, total) {
   const d = doneMap();
   d[no] = { score, total };
   prefs.set('lesson:done', JSON.stringify(d));
+}
+
+// 練習問題: the last result of each lesson
+export function practiceMap() {
+  return readMap('lesson:practice');
+}
+
+export function setPracticeDone(no, score, total) {
+  const d = practiceMap();
+  d[no] = { score, total };
+  prefs.set('lesson:practice', JSON.stringify(d));
+}
+
+// きょうのノート: the open blanks of a lesson, as "sentence-blank" keys
+export function openBlanks(no) {
+  const v = readMap('lesson:notes')[no];
+  return new Set(Array.isArray(v) ? v : []);
+}
+
+export function setOpenBlanks(no, set) {
+  const d = readMap('lesson:notes');
+  if (set.size) d[no] = [...set];
+  else delete d[no];
+  prefs.set('lesson:notes', Object.keys(d).length ? JSON.stringify(d) : null);
 }
 
 // the hash students open from the teacher's QR code: it also makes the

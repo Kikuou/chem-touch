@@ -2,7 +2,7 @@
  "id": "2027",
  "label": "2027年度",
  "reviewed": false,
- "note": "Lesson plan (docs/plan.md 提案11), rebuilt in 2026-12 for the decided schedule: 第1回 introduction, states of matter in 第6回, 小テスト in 第8回 and 第14回 (30 min each), 第15回 review for the final exam. parts: catalog ids (js/lesson/catalog.js) in the order of use; colorcards / end3: ids in data/questions.json. reviewed: false = topics and questions are drafts.",
+ "note": "Lesson plan (docs/plan.md 提案11), rebuilt in 2026-12 for the decided schedule: 第1回 introduction, states of matter in 第6回, 小テスト in 第8回 and 第14回 (30 min each), 第15回 review for the final exam. parts: catalog ids (js/lesson/catalog.js) in the order of use; review (前回の復習) / colorcards (きょうの確認) / end3 / practice (練習問題): ids in data/questions.json; notes (きょうのノート): sentences with the blanks in 【】 and the slide numbers. reviewed: false = topics and questions are drafts.",
  "lessons": [
   {
    "no": 1,
@@ -43,6 +43,115 @@
     "q2-a",
     "q2-b",
     "q2-c"
+   ],
+   "review": [
+    "q2-r1",
+    "q2-r2",
+    "q2-r3"
+   ],
+   "notes": [
+    {
+     "slide": "3",
+     "text": "身のまわりの物質は、すべて【原子】からできている。",
+     "reviewed": false
+    },
+    {
+     "slide": "4〜5",
+     "text": "水素原子の直径は、およそ【10⁻⁸】cm である。",
+     "reviewed": false
+    },
+    {
+     "slide": "6〜11",
+     "text": "原子をゴルフボールの大きさにすると、ゴルフボールは【地球】くらいの大きさになる。",
+     "reviewed": false
+    },
+    {
+     "slide": "12〜16",
+     "text": "原子の中心には【原子核】があり、そのまわりを【電子】が取り巻いている。",
+     "reviewed": false
+    },
+    {
+     "slide": "12〜16",
+     "text": "原子核は、正の電荷をもつ【陽子】と、電荷をもたない【中性子】からできている。",
+     "reviewed": false
+    },
+    {
+     "slide": "17〜21",
+     "text": "電子は【負】の電荷をもつ。陽子1個と電子1個の電荷の大きさは等しい。",
+     "reviewed": false
+    },
+    {
+     "slide": "17〜21",
+     "text": "原子核にある陽子の数を【原子番号】という。",
+     "reviewed": false
+    },
+    {
+     "slide": "17〜21",
+     "text": "陽子の数と中性子の数の和を【質量数】という。",
+     "reviewed": false
+    },
+    {
+     "slide": "17〜21",
+     "text": "原子では陽子の数と電子の数が等しいので、原子全体は電気的に【中性】である。",
+     "reviewed": false
+    },
+    {
+     "slide": "22〜24",
+     "text": "原子番号が同じで、中性子の数がちがう原子どうしを【同位体】という。",
+     "reviewed": false
+    },
+    {
+     "slide": "22〜24",
+     "text": "同位体どうしの化学的な性質はほぼ同じである。化学的な性質は、おもに【電子】で決まるからである。",
+     "reviewed": false
+    },
+    {
+     "slide": "25〜29",
+     "text": "電子は、原子核のまわりの【電子殻】という層に入る。内側から【K殻】・L殻・M殻という。",
+     "reviewed": false
+    },
+    {
+     "slide": "25〜29",
+     "text": "電子殻に入る電子の数には上限があり、K殻は【2】個、L殻は【8】個まで入る。",
+     "reviewed": false
+    },
+    {
+     "slide": "30〜31",
+     "text": "電子は【内側】の電子殻から順に入っていく。",
+     "reviewed": false
+    },
+    {
+     "slide": "32〜37",
+     "text": "いちばん外側の電子殻にある電子を【価電子】という。",
+     "reviewed": false
+    },
+    {
+     "slide": "32〜37",
+     "text": "電子殻が電子でいっぱいになった安定な状態を【閉殻】という。",
+     "reviewed": false
+    },
+    {
+     "slide": "32〜37",
+     "text": "18族の【貴ガス】（He・Ne・Ar など）は安定で、価電子の数は【0】とする。",
+     "reviewed": false
+    },
+    {
+     "slide": "32〜37",
+     "text": "価電子の数が同じ元素は、化学的な性質が【似ている】。",
+     "reviewed": false
+    }
+   ],
+   "practice": [
+    "p2-1",
+    "p2-2",
+    "p2-3",
+    "p2-4",
+    "p2-5",
+    "p2-6",
+    "p2-7",
+    "p2-8",
+    "p2-9",
+    "p2-10"
    ]
   },
   {

@@ -15,7 +15,7 @@ data changed after the export) and reported.
 
 Texts covered: molecule notes (compounds.json), comparison notes
 (comparisons.json), questions (questions.json), glossary (glossary.json),
-lesson topics (plans/<current>.json), material texts (labs.json) and
+lesson topics and きょうのノート (plans/<current>.json), material texts (labs.json) and
 element notes (scripts/element_notes.json; elements.json is rebuilt from it
 by build_elements.py).
 """
@@ -86,6 +86,9 @@ class Book:
             if l.get("topic"):
                 out.append(("身近な話題", f"第{l['no']}回", l["title"], l["topic"], l.get("topic_reviewed", D["plan"].get("reviewed", False)),
                             self._setter("plan", l, "topic"), self._marker("plan", l, "topic_reviewed")))
+            for k, n in enumerate(l.get("notes", [])):
+                out.append(("きょうのノート", f"第{l['no']}回 {k + 1}", f"スライド {n.get('slide', '')}（空欄は【】）", n["text"], n.get("reviewed", False),
+                            self._setter("plan", n, "text"), self._marker("plan", n, "reviewed")))
         labs = D["labs"]
         for sid, st in labs["sorts"].items():
             for it in st["items"]:
