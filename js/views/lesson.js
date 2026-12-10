@@ -1,6 +1,8 @@
 // Lessons (docs/plan.md 提案5・11), all made from the lesson plan file:
 //   #/lessons                目次 of 基礎の復習 (✓ = おわりの3問 done here)
-//   #/lesson/<no>            身近な話題, きょうの流れ (catalog parts in order),
+//   #/lesson/<no>            身近な話題, スライド (a link to the teacher's
+//                            PowerPoint on OneDrive, shown from its date on),
+//                            きょうの流れ (catalog parts in order),
 //                            いっせい問題 (colour card), おわりの3問.
 //                            ?today=1 (the teacher's QR) also makes it today's lesson.
 //                            In presentation mode a QR code of the page stays on screen.
@@ -25,6 +27,28 @@ import { CC } from '../lesson/colors.js';
 import { glossary, linkTerms } from '../lesson/glossary.js';
 
 const DRAFT = '<span class="draft" title="教員による確認前の下書きです">下書き</span>';
+
+// the date (YYYY-MM-DD) from which students see the slides; none = always
+const todayStr = () => {
+  const d = new Date();
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+};
+const dateJa = (s) => { const [, m, d] = s.split('-').map(Number); return `${m}月${d}日`; };
+
+function slidesHtml(lesson, teacher) {
+  const sl = lesson.slides;
+  if (!sl?.url) return '';
+  const later = sl.from && sl.from > todayStr();
+  if (later && !teacher) {
+    return `<h2 class="ls-sec">スライド</h2>
+    <section class="ls-box ls-slides"><h3>授業のスライド</h3><p>${dateJa(sl.from)}（第${lesson.no}回の授業）から見られます。</p></section>`;
+  }
+  return `<h2 class="ls-sec">スライド</h2>
+    <section class="ls-box ls-slides"><h3>授業のスライド</h3><p>大学の Microsoft アカウントでサインインすると見られます。先生がスライドを直すと、ここからはいつも最新の版が開きます。</p>
+      <a class="btn primary block" href="${esc(sl.url)}" target="_blank" rel="noopener">${icon('ext')}スライドを開く</a>
+      ${teacher && sl.from ? `<p class="small muted" style="margin:8px 0 0">先生用の表示: 学生には ${dateJa(sl.from)} から出ます${later ? '（まだ出ていません）' : ''}。</p>` : ''}
+    </section>`;
+}
 
 async function findLesson(no) {
   const plan = await lessonPlan();
@@ -91,6 +115,7 @@ export async function renderLesson({ el, params, query }) {
   content.innerHTML = `
     <div class="mol-title"><h2>${esc(lesson.title)}</h2></div>
     ${lesson.topic ? `<div class="ls-topic"><b>身近な話題${plan.reviewed || lesson.topic_reviewed ? '' : DRAFT}</b><p>${linkTerms(lesson.topic)}</p></div>` : ''}
+    ${slidesHtml(lesson, teacher)}
     ${review.length ? `<h2 class="ls-sec">前回の復習</h2>
     <section class="ls-box"><h3>色カード（${reviewN === 2 ? 'A・B の2択' : 'A〜D'}）</h3><p>授業のはじめに、前回の内容を${review.length}問。先生が映した問題に色で答えます。</p>
       ${ccRow(reviewN)}

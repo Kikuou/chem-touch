@@ -2,6 +2,8 @@
 // in その他 when くわしい表示 is on. It edits a draft of the lesson plan kept
 // on this device (localStorage), never the files themselves:
 //   - lessons: add, delete, reorder; title and 身近な話題
+//   - スライド: the OneDrive link of the lesson's PowerPoint and the date
+//     from which students see it
 //   - parts of a lesson: add from the catalog (or a molecule, or a topic
 //     card with words only), reorder, remove
 //   - questions of 前回の復習, the colour card, おわりの3問 and 練習問題, from
@@ -47,6 +49,10 @@ export async function renderTeach({ el, query }) {
       <label class="tc-field"><span>第何回</span><input type="number" min="1" max="99" data-f="no" value="${l.no}" inputmode="numeric"></label>
       <label class="tc-field"><span>題名</span><input data-f="title" value="${esc(l.title || '')}"></label>
       <label class="tc-field"><span>身近な話題</span><textarea data-f="topic" rows="3">${esc(l.topic || '')}</textarea></label>
+      <h2 class="ls-sec">スライド</h2>
+      <label class="tc-field"><span>OneDrive の共有リンク</span><input data-s="url" type="url" inputmode="url" placeholder="https://…sharepoint.com/…" value="${esc(l.slides?.url || '')}"></label>
+      <label class="tc-field"><span>学生に見せる日</span><input data-s="from" type="date" value="${esc(l.slides?.from || '')}"></label>
+      <p class="small muted" style="margin:0 4px 6px">OneDrive で「共有」→「リンクのコピー」→ 設定を「<b>（大学名）の人</b>」にしてコピーします。日付を空にすると、いつでも見られます。くわしくは教員向けガイド「1-4d」。</p>
       <h2 class="ls-sec">きょうの流れ（上から順に）</h2>
       <div class="tc-parts">${parts.map(({ p, r }, k) => `<div class="tc-row"><span class="ls-n">${k + 1}</span><span class="tc-t">${r ? `<b>${esc(r.title)}</b><span class="ls-tag">${esc(r.tag)}</span>` : `<span class="tc-bad">${esc(partId(p) || '?')}（使えない部品）</span>`}</span>
         <button class="iconbtn" data-mv="${k}" data-d="-1" aria-label="上へ"${k ? '' : ' disabled'}>↑</button><button class="iconbtn" data-mv="${k}" data-d="1" aria-label="下へ"${k < parts.length - 1 ? '' : ' disabled'}>↓</button><button class="iconbtn" data-rm="${k}" aria-label="外す">${icon('close')}</button></div>`).join('')}</div>
@@ -150,6 +156,14 @@ export async function renderTeach({ el, query }) {
     const t = e.target;
     if (t.dataset.plan) { draft[t.dataset.plan] = t.value; save(draft); return; }
     const l = open !== null ? lessonOf(open) : null;
+    if (l && t.dataset.s) {
+      const v = t.value.trim();
+      if (t.dataset.s === 'url' && v && !/^https:\/\//.test(v)) { toast('https:// で始まるリンクを入れてください'); t.value = l.slides?.url || ''; return; }
+      const sl = { ...(l.slides || {}), [t.dataset.s]: v || undefined };
+      if (sl.url) l.slides = JSON.parse(JSON.stringify(sl)); else delete l.slides;
+      save(draft);
+      return;
+    }
     if (!l || !t.dataset.f) return;
     if (t.dataset.f === 'no') {
       const no = parseInt(t.value, 10);
