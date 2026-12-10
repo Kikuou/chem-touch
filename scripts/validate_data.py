@@ -314,6 +314,13 @@ def main() -> int:
                     errors.append(f"{where}: unknown part '{pidn}'")
                 elif kind in arg_check and not arg_check[kind](arg):
                     errors.append(f"{where}: part '{pidn}' refers to something that does not exist")
+            # スライド: an https link, and optionally the date students see it from
+            sl = l.get("slides")
+            if sl is not None:
+                if not isinstance(sl, dict) or not str(sl.get("url", "")).startswith("https://"):
+                    errors.append(f"{where}: slides needs a url starting with https://")
+                elif sl.get("from") and not re.fullmatch(r"\d{4}-\d{2}-\d{2}", str(sl["from"])):
+                    errors.append(f"{where}: slides.from must be a date like 2027-10-06")
             for key in ("review", "colorcards", "end3", "practice"):
                 for qid in l.get(key, []):
                     if qid not in qset:
