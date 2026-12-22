@@ -565,6 +565,10 @@ assert.equal(await m2.locator('.ln-b.on').count(), nBl);
 await m2.click('[data-act="none"]');
 assert.equal(await m2.locator('.ln-b.on').count(), 0);
 assert.equal(await m2.evaluate(() => document.documentElement.scrollWidth), 375, 'no sideways scroll');
+await m2.evaluate(() => window.scrollTo(0, 1500));
+await m2.waitForTimeout(200);
+const barTop = await m2.evaluate(() => [document.querySelector('.ln-bar').getBoundingClientRect().top, document.querySelector('.subbar').getBoundingClientRect().bottom]);
+assert.ok(barTop[0] >= barTop[1] - 1, `the count bar stays visible under the title bar ${barTop}`);
 step(`きょうのノート: ${nBl} blanks; a tap shows 「原子」, kept after reload; 全部ひらく / 全部かくす`);
 
 await m2.goto(BASE + '#/lesson/2/practice');
@@ -578,7 +582,27 @@ for (const [k, id] of pids.entries()) {
 }
 await m2.waitForSelector('.ls-res');
 assert.match(await m2.textContent('.ls-res-big'), /^8/);
-assert.deepEqual(await m2.evaluate(() => JSON.parse(localStorage.getItem('chemtouch:lesson:practice'))['2']), { score: 8, total: 10 });
+assert.deepEqual(await m2.evaluate(() => JSON.parse(localStorage.getItem('chemtouch:lesson:practice'))['2']), { score: 8, total: 10, wrong: pids.slice(0, 2) });
+// a wrong one opens to show the right answer and the explanation
+await m2.click('.qz-res li.ng >> nth=0 >> summary');
+assert.match(await m2.textContent('.qz-res details[open] .qz-res-ex'), /答え/);
+// 前回まちがえた問題 from the lesson page (another day)
+await m2.goto(BASE + '#/lesson/2');
+await m2.waitForSelector('.ls-jump');
+assert.match(await m2.textContent('.ls-jump'), /練習問題✓ 8\/10/);
+await m2.click('a[href="#/lesson/2/practice?only=wrong"]');
+await m2.waitForSelector('.ls-q-o [data-k]');
+assert.match(await m2.textContent('.ls-q-p'), /まちがえた問題[\s\S]*1 \/ 2/);
+assert.equal(await m2.evaluate(() => getComputedStyle(document.querySelector('.nav')).display), 'none', 'no tab bar while answering');
+assert.equal(await m2.getAttribute('.qz-bar', 'aria-valuenow'), '0');
+await m2.goto(BASE + '#/lesson/2/practice');
+for (const [k, id] of pids.entries()) {
+  await m2.waitForSelector('.ls-q-o [data-k]');
+  const wrongK = (answers[id] + 1) % 4;
+  await m2.click(`.ls-q-o [data-k="${k < 2 ? wrongK : answers[id]}"]`);
+  await m2.click('[data-act="next"]');
+}
+await m2.waitForSelector('.ls-res');
 await m2.click('[data-act="wrong"]');
 for (const id of pids.slice(0, 2)) {
   await m2.waitForSelector('.ls-q-o [data-k]');
@@ -589,11 +613,15 @@ for (const id of pids.slice(0, 2)) {
 await m2.waitForSelector('.ls-res');
 assert.match(await m2.textContent('.ls-res-big'), /^2/);
 assert.equal(await m2.locator('[data-act="wrong"]').count(), 0);
-assert.deepEqual(await m2.evaluate(() => JSON.parse(localStorage.getItem('chemtouch:lesson:practice'))['2']), { score: 8, total: 10 }, 'a retry does not change the result');
+assert.deepEqual(await m2.evaluate(() => JSON.parse(localStorage.getItem('chemtouch:lesson:practice'))['2']), { score: 8, total: 10, wrong: [] }, 'a retry does not change the result, and forgets the ones now right');
+await m2.goto(BASE + '#/lesson/2');
+await m2.waitForSelector('.ls-flow');
+assert.equal(await m2.locator('a[href$="practice?only=wrong"]').count(), 0);
+assert.notEqual(await m2.evaluate(() => getComputedStyle(document.querySelector('.nav')).display), 'none', 'the tab bar is back after the questions');
 await m2.goto(BASE + '#/lessons');
 await m2.waitForSelector('.ls-list');
 assert.match(await m2.textContent('.ls-list > a >> nth=1'), /練 8\/10/);
-step('練習問題: 10 questions, 2 wrong -> 8/10 kept; the 2 wrong ones again -> 2/2; 目次 shows 練 8/10');
+step('練習問題: 10 questions, 2 wrong -> 8/10 kept (a wrong one opens with its answer); 前回まちがえた2問 from the lesson page, no tab bar; the 2 wrong ones again -> 2/2; 目次 shows 練 8/10');
 
 // 授業をつくる (teacher, behind くわしい表示): edit a draft, try it on this device
 await m2.evaluate(() => localStorage.setItem('chemtouch:detail', '1'));

@@ -8,7 +8,7 @@ import { icon } from '../core/icons.js';
 import { goBack, setQuery } from '../core/router.js';
 import { lessonPlan } from '../core/data.js';
 import { isDetail } from '../core/detail.js';
-import { doneMap } from '../lesson/progress.js';
+import { doneMap, practiceMap } from '../lesson/progress.js';
 import { KINDS } from '../lab/calc.js';
 import { glossary, linkTerms } from '../lesson/glossary.js';
 
@@ -23,14 +23,19 @@ export async function renderCheck({ el }) {
   const best = prefs.get('review:best', '');
   const nLessons = plan.lessons.filter((l) => l.end3?.length).length;
   const nDone = plan.lessons.filter((l) => done[l.no]).length;
+  const prac = practiceMap();
+  const nPracLessons = plan.lessons.filter((l) => l.practice?.length).length;
+  const nPrac = plan.lessons.filter((l) => l.practice?.length && prac[l.no]).length;
+  const nWrong = plan.lessons.reduce((s, l) => s + (prac[l.no]?.wrong || []).filter((id) => (l.practice || []).includes(id)).length, 0);
   const row = (href, ic, title, sub, mark = '') => `<a href="${href}">${icon(ic)}<span class="ck-tx"><b>${title}</b>${sub ? `<span>${sub}</span>` : ''}</span>${mark}${icon('chev')}</a>`;
   el.innerHTML = `
   <div class="page">
     <header class="topbar"><h1 class="brand" style="font-size:20px">たしかめる</h1></header>
     <p class="small muted" style="margin:0 4px 10px">✓ の印は、この端末にだけ残ります（先生には送られません）。</p>
-    <div class="ck-meter"><div><span>おわりの3問</span><b>${nDone} / ${nLessons} 回</b></div><div><span>計算練習</span><b>${Object.keys(cdone).length} / ${Object.keys(KINDS).length} 種類</b></div><div><span>総まとめ</span><b>${best ? `${best} / 10` : '—'}</b></div></div>
+    <div class="ck-meter"><div><span>おわりの3問</span><b>${nDone} / ${nLessons} 回</b></div>${nPracLessons ? `<div><span>練習問題</span><b>${nPrac} / ${nPracLessons} 回</b></div>` : ''}<div><span>計算練習</span><b>${Object.keys(cdone).length} / ${Object.keys(KINDS).length} 種類</b></div><div><span>総まとめ</span><b>${best ? `${best} / 10` : '—'}</b></div></div>
     <h2 class="section-title">授業ごとに</h2>
     <div class="menu">${row('#/lessons', 'quiz', 'おわりの3問（回ごと）', '基礎の復習の目次から選ぶ', nDone ? `<span class="ls-ok">✓ ${nDone}</span>` : '')}
+      ${nPracLessons ? row('#/lessons', 'quiz', '練習問題（回ごと）', nWrong ? `まちがえた問題が${nWrong}問あります` : '基礎の復習の目次から選ぶ', nPrac ? `<span class="ls-ok">練 ${nPrac}</span>` : '') : ''}
       ${row('#/lab/review', 'star', '総まとめクイズ', '全回の問題から10問', best ? `<span class="ls-ok">最高 ${best}</span>` : '')}</div>
     <h2 class="section-title">計算練習</h2>
     <div class="menu">${Object.entries(KINDS).map(([k, v]) => row(`#/lab/calc?k=${k}`, 'chart', esc(v.title), '', cdone[k] ? '<span class="ls-ok">✓</span>' : '')).join('')}</div>
