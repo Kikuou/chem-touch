@@ -81,7 +81,7 @@ export async function renderHome({ el }) {
       </div>
       <h2 class="hm-sec">基礎の復習<a href="#/lessons">目次（全${lessons.length}回）${icon('chev')}</a></h2>
       <div class="hm-rev">${lessons.map((l) => `
-        <a href="#/lesson/${l.no}"><span class="hm-no">第${l.no}回</span><b>${esc(l.title)}</b>${done[l.no] ? '<span class="hm-ok" aria-label="できた">✓</span>' : ''}</a>`).join('')}
+        <a href="#/lesson/${l.no}"${l.no === today?.no ? ' aria-current="true"' : ''}><span class="hm-no">第${l.no}回${l.no === today?.no ? '・今日' : ''}</span><b>${esc(l.title)}</b>${done[l.no] ? '<span class="hm-ok" aria-label="できた">✓</span>' : ''}</a>`).join('')}
       </div>
       <h2 class="hm-sec">道具</h2>
       <div class="hm-tools">
@@ -91,6 +91,9 @@ export async function renderHome({ el }) {
         <a href="#/build/draw">${icon('build')}描く</a>
       </div>
     </div>`;
+    // 基礎の復習 starts at today's lesson (the row scrolls sideways)
+    const cur = el.querySelector('.hm-rev [aria-current="true"]');
+    if (cur) cur.parentNode.scrollLeft = Math.max(0, cur.offsetLeft - cur.parentNode.offsetLeft - 16);
   }
 
   draw();

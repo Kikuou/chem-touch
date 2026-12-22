@@ -33,14 +33,24 @@ export function setDone(no, score, total) {
   prefs.set('lesson:done', JSON.stringify(d));
 }
 
-// 練習問題: the last result of each lesson
+// 練習問題: the last result of each lesson, with the ids of the questions
+// that were wrong (so "まちがえた問題だけ" can be done again on another day)
 export function practiceMap() {
   return readMap('lesson:practice');
 }
 
-export function setPracticeDone(no, score, total) {
+export function setPracticeDone(no, score, total, wrong = []) {
   const d = practiceMap();
-  d[no] = { score, total };
+  d[no] = { score, total, wrong: [...wrong] };
+  prefs.set('lesson:practice', JSON.stringify(d));
+}
+
+// after a round of the wrong ones: forget those now answered right
+// (the score of the full round stays as it was)
+export function setPracticeWrong(no, wrong) {
+  const d = practiceMap();
+  if (!d[no]) return;
+  d[no].wrong = [...wrong];
   prefs.set('lesson:practice', JSON.stringify(d));
 }
 

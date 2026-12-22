@@ -4,6 +4,7 @@
  */
 
 :root {
+  --subbar-h: calc(max(8px, env(safe-area-inset-top)) + 52px);
   --bg: #F3F4F1;
   --surface: #FFFFFF;
   --surface-2: #F7F8F6;
@@ -171,6 +172,7 @@ svg.i { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-widt
 .hm-rev::-webkit-scrollbar { display: none; }
 .hm-rev a { flex: none; width: 136px; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 10px 12px; min-height: 92px; display: flex; flex-direction: column; gap: 4px; position: relative; }
 .hm-no { font-size: 11.5px; color: var(--accent); font-weight: 700; }
+.hm-rev a[aria-current="true"] { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
 .hm-rev b { font-size: 13.5px; line-height: 1.35; }
 .hm-ok { position: absolute; top: 8px; right: 9px; width: 20px; height: 20px; border-radius: 50%; background: var(--accent); color: #fff; font-size: 12px; display: grid; place-items: center; font-weight: 700; }
 .hm-tools { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
@@ -262,7 +264,9 @@ html.ls-asking .nav, html.ls-asking .present-bar { display: none; }
 .ls-res li b.ng { color: var(--danger); }
 .ls-ok.ls-pr { background: var(--surface-2); color: var(--muted); }
 /* きょうのノート (ln-) */
-.ln-bar { display: flex; align-items: center; gap: 8px; margin: 0 0 10px; position: sticky; top: 0; z-index: 2; background: var(--bg); padding: 6px 0; }
+.ln-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 10px; position: sticky; top: var(--subbar-h); z-index: 15; background: var(--bg); padding: 6px 0 8px; }
+.ln-prog { flex: 0 0 100%; height: 4px; border-radius: 2px; background: var(--line); overflow: hidden; }
+.ln-prog i { display: block; height: 100%; background: var(--accent); border-radius: 2px; transition: width .2s; }
 .ln-bar .btn { min-height: 40px; padding: 6px 12px; font-size: 13.5px; }
 .ln-cnt { flex: 1; font-size: 13px; font-weight: 700; color: var(--muted); padding-left: 4px; }
 .ln-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; counter-reset: ln; }
@@ -276,7 +280,7 @@ html.ls-asking .nav, html.ls-asking .present-bar { display: none; }
 .ln-b.on span { visibility: visible; }
 
 /* ---------------------------------------------------------------- たしかめる・用語集 (ck- gl-) */
-.ck-meter { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.ck-meter { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
 .ck-meter div { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 10px; display: flex; flex-direction: column; gap: 2px; }
 .ck-meter span { font-size: 11.5px; color: var(--muted); }
 .ck-meter b { font-size: 17px; }
@@ -1175,3 +1179,31 @@ html.presenting .sks-key b { font-size: 22px; }
 .pr-mark.ng { color: var(--danger); }
 html.presenting .nt-text { font-size: 32px; }
 html.presenting .pr-ask { font-size: 22px; }
+
+/* ---------------------------------------------------------------- lesson page: jump row, quiz (ls-jump, qz-) */
+.ls-jump { display: flex; gap: 6px; overflow-x: auto; margin: 10px -16px 0; padding: 2px 16px 4px; scrollbar-width: none; overscroll-behavior-x: contain; }
+.ls-jump::-webkit-scrollbar { display: none; }
+.ls-jump button { flex: none; display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 0 12px; border-radius: 99px; border: 1px solid var(--line); background: var(--surface); color: var(--text); font-size: 13px; font-weight: 600; }
+.ls-jump button span { font-size: 11px; color: var(--accent-ink); background: var(--accent-weak); border-radius: 6px; padding: 1px 6px; }
+.ls-jump button:active { background: var(--accent-weak); }
+.ls-page .ls-sec { scroll-margin-top: calc(var(--subbar-h) + 8px); }
+.ls-today { display: inline-block; font-size: 10.5px; font-weight: 700; color: #fff; background: var(--accent); border-radius: 6px; padding: 1px 6px; margin-left: 6px; vertical-align: 2px; }
+.ls-list > a[aria-current="true"] { background: var(--accent-weak); }
+html.qz-lock .nav { display: none; }
+html.qz-lock #app { padding-bottom: calc(var(--safe-b) + 24px); }
+.qz-bar { height: 6px; border-radius: 3px; background: var(--line); overflow: hidden; margin: 2px 0 10px; }
+.qz-bar i { display: block; height: 100%; background: var(--accent); border-radius: 3px; transition: width .25s; }
+.qz-mk { margin-left: auto; flex: none; font-size: 11px; font-weight: 700; color: var(--accent-ink); }
+.qz-mk.ng { color: var(--danger); }
+.ls-q-ex b { margin-right: 2px; }
+.ls-q-ex:focus { outline: none; }
+.ls-q-ex:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.qz-res li.ng { display: block; padding: 0; }
+.qz-res details summary { display: flex; gap: 10px; padding: 10px 12px; cursor: pointer; list-style: none; }
+.qz-res details summary::-webkit-details-marker { display: none; }
+.qz-res details summary::after { content: '答えを見る'; margin-left: auto; flex: none; font-size: 11.5px; color: var(--accent-ink); align-self: center; }
+.qz-res details[open] summary::after { content: 'とじる'; }
+.qz-res-ex { padding: 0 12px 12px 44px; font-size: 13.5px; line-height: 1.6; }
+.qz-res-ex p { margin: 4px 0 0; }
+.qz-k { display: inline-block; font-size: 11px; font-weight: 700; color: var(--muted); border: 1px solid var(--line); border-radius: 6px; padding: 0 6px; margin-right: 6px; }
+@media (prefers-reduced-motion: reduce) { .qz-bar i, .ln-prog i { transition: none; } }
